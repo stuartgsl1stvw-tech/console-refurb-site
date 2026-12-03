@@ -17,6 +17,24 @@
   <base href="/software/flipsmart/trial/">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="main.dart.js?v=2" as="script">
+  <style>
+    #trial-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-content: center;
+      gap: .65rem;
+      background: #ecf4f7;
+      color: #223746;
+      font: 1rem system-ui, sans-serif;
+      text-align: center;
+    }
+    #trial-loading strong { font-size: 1.4rem; }
+  </style>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Try FlipSmart Console Refurb free for 30 days.">
 
@@ -33,6 +51,22 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <div id="trial-loading" role="status">
+    <strong>FlipSmart</strong>
+    <span id="trial-loading-status">Opening your trial…</span>
+  </div>
+  <script>
+    const loading = document.getElementById("trial-loading");
+    const loadingTimeout = setTimeout(() => {
+      document.getElementById("trial-loading-status").textContent =
+        "The first load is taking longer than usual…";
+    }, 8000);
+    window.addEventListener("flutter-first-frame", () => {
+      clearTimeout(loadingTimeout);
+      loading.remove();
+    }, { once: true });
+  </script>
+  <noscript>Enable JavaScript to open FlipSmart.</noscript>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -42,6 +76,6 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="trial_folder.js"></script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=2" async></script>
 </body>
 </html>
